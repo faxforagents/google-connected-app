@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = {
     'get_guide', 'get_fax_capabilities', 'prepare_fax', 'get_fax_document',
-    'quote_fax', 'send_approved_fax', 'get_fax_status', 'list_faxes',
+    'quote_fax', 'send_approved_fax', 'get_fax_status', 'get_fax_receipt', 'list_faxes',
     'get_fax_balance', 'cancel_fax', 'request_card_payment', 'get_card_payment_status',
     'request_human_review', 'get_review_status', 'list_inbox', 'read_inbound_fax',
     'extract_fax_data',
@@ -161,7 +161,7 @@ def main():
     require(availability['products'] == ['Gemini app', 'Search'], 'Unexpected target products')
     require(availability['status'] == 'operator_confirmation_required', 'Availability acceptance is unverified')
     settings = listing['tool_settings']
-    require(len(settings) == 17 and {t['name'] for t in settings} == TOOLS, 'Expected exactly the 17 product tools')
+    require(len(settings) == 18 and {t['name'] for t in settings} == TOOLS, 'Expected exactly the 18 product tools')
     for item in settings:
         require(item['enabled'] is True and item['additional_context'] == [], 'Tools must be enabled without extra context')
         require(type(item['user_confirmation_required']) is bool, 'Confirmation must be boolean')
@@ -191,7 +191,7 @@ def main():
         path = (ROOT / filename).resolve()
         require(ROOT in path.parents and path.is_file(), f'Missing or unsafe file: {filename}')
     validate_icon(ROOT / details['icon'])
-    print('PASS: worksheet, 17 tools, eight review cases and 512px PNG validated. Authenticated tests remain unrun.')
+    print('PASS: worksheet, 18 tools, eight review cases and 512px PNG validated. Authenticated tests remain unrun.')
 
 
 if __name__ == '__main__':

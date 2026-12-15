@@ -123,6 +123,12 @@
       "user_confirmation_required": false
     },
     {
+      "name": "get_fax_receipt",
+      "enabled": true,
+      "additional_context": [],
+      "user_confirmation_required": false
+    },
+    {
       "name": "list_faxes",
       "enabled": true,
       "additional_context": [],
